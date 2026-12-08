@@ -9,9 +9,13 @@
 const { chromium } = require('playwright');
 const path = require('path');
 
-const PAGINAS = ['index.html', 'nosotros.html', 'servicios.html', 'noticias.html', 'normativa.html', 'contacto.html', '404.html'];
+const fs = require('fs');
 const remoto = process.argv[2]?.replace(/\/$/, '');
-const base = remoto || 'file://' + path.resolve(__dirname, '../sitio');
+// Carpeta local a revisar (por defecto sitio/; STM_SALIDA permite revisar una copia de prueba)
+const carpeta = process.env.STM_SALIDA || path.resolve(__dirname, '../sitio');
+// Todas las páginas .html generadas (incluye las de cada publicación)
+const PAGINAS = fs.readdirSync(carpeta).filter((f) => f.endsWith('.html')).sort();
+const base = remoto || 'file://' + carpeta;
 const url = (p) => (remoto && p === 'index.html' ? base + '/' : `${base}/${p}`);
 
 (async () => {
@@ -36,7 +40,7 @@ const url = (p) => (remoto && p === 'index.html' ? base + '/' : `${base}/${p}`);
         h1: document.querySelectorAll('h1').length,
         noindex: !!document.querySelector('meta[name="robots"][content*="noindex"]'),
         sinAlt: document.querySelectorAll('img:not([alt])').length,
-        rotas: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')),
+        rotas: [...document.images].filter((i) => i.getAttribute('src') && i.complete && i.naturalWidth === 0).map((i) => i.getAttribute('src')),
         enlaces: [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => !/^(https?:|mailto:|tel:)/.test(h)),
       }));
       const etiqueta = `${pagina} @${ancho}px`;
@@ -59,6 +63,41 @@ const url = (p) => (remoto && p === 'index.html' ? base + '/' : `${base}/${p}`);
       }
       await p.close();
     }
+  }
+
+  // Visor de fotos (en la primera publicación que tenga galería)
+  const conGaleria = PAGINAS.filter((f) => f.startsWith('noticia-'))
+    .find((f) => fs.readFileSync(path.join(carpeta, f), 'utf8').includes('galeria__item'));
+  if (conGaleria) {
+    const g = await navegador.newPage({ viewport: { width: 375, height: 800 } });
+    await g.goto(url(conGaleria));
+    const total = await g.locator('.galeria__item').count();
+    await g.locator('.galeria__item').first().click();
+    reportar(await g.locator('dialog.lightbox[open]').isVisible(), `${conGaleria}: el visor de fotos se abre`);
+    const cargada = await g.waitForFunction(() => { const i = document.querySelector('.lightbox img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 5000 }).then(() => true).catch(() => false);
+    reportar(cargada, `${conGaleria}: la foto ampliada carga`);
+    await g.keyboard.press('ArrowRight');
+    const cont = await g.textContent('.lightbox__contador');
+    reportar(cont === `Foto 2 de ${total}`, `${conGaleria}: la flecha pasa a la foto siguiente (${cont})`);
+    await g.keyboard.press('Escape');
+    reportar(!(await g.locator('dialog.lightbox[open]').count()), `${conGaleria}: el visor se cierra con Escape`);
+    reportar(await g.evaluate(() => document.activeElement.classList.contains('galeria__item')), `${conGaleria}: el foco vuelve a la foto`);
+    await g.close();
+  }
+
+  // Filtros de noticias y actividades
+  if (PAGINAS.includes('noticias.html')) {
+    const f = await navegador.newPage({ viewport: { width: 375, height: 800 } });
+    await f.goto(url('noticias.html'));
+    reportar(await f.locator('.filtros').isVisible(), 'noticias.html: se muestran los filtros');
+    const total = await f.locator('.pubs [data-tipo]').count();
+    await f.click('[data-filtro="actividad"]');
+    const act = await f.locator('.pubs [data-tipo="actividad"]:visible').count();
+    const not = await f.locator('.pubs [data-tipo="noticia"]:visible').count();
+    reportar(not === 0, `noticias.html: el filtro Actividades oculta las noticias (actividades visibles: ${act})`);
+    await f.click('[data-filtro="todas"]');
+    reportar((await f.locator('.pubs [data-tipo]:visible').count()) === total, 'noticias.html: el filtro Todas muestra todo');
+    await f.close();
   }
 
   // Menú móvil y formulario

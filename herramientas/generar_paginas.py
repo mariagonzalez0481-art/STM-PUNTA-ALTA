@@ -7,7 +7,13 @@ Ver LEEME.md para el procedimiento completo.
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "sitio"
+import os
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import publicaciones  # noqa: E402  (lee contenido/publicaciones/)
+
+OUT = Path(os.environ.get("STM_SALIDA", Path(__file__).resolve().parent.parent / "sitio"))
 
 # --- MODO DEMOSTRACIÓN -------------------------------------------------------
 # True  = prototipo: no se indexa en buscadores, muestra el aviso superior y
@@ -80,7 +86,7 @@ NAV = [
     ("index.html", "Inicio"),
     ("nosotros.html", "Institucional"),
     ("servicios.html", "Beneficios"),
-    ("noticias.html", "Noticias"),
+    ("noticias.html", "Noticias y actividades"),
     ("normativa.html", "Normativa"),
 ]
 
@@ -178,7 +184,8 @@ FOOTER = f"""
           <li><a href="nosotros.html">Institucional</a></li>
           <li><a href="nosotros.html#autoridades">Autoridades</a></li>
           <li><a href="servicios.html">Beneficios</a></li>
-          <li><a href="noticias.html">Acción gremial y noticias</a></li>
+          <li><a href="noticias.html">Noticias y actividades</a></li>
+          <li><a href="noticias.html#accion-gremial">Acción gremial</a></li>
           <li><a href="normativa.html">Normativa</a></li>
           <li><a href="contacto.html">Afiliación y contacto</a></li>
         </ul>
@@ -230,47 +237,43 @@ def write(name, html):
     (OUT / name).write_text(html, encoding="utf-8")
 
 
-# ---------------------------------------------------------------- Noticias
-NOTICIAS = [
-    dict(id="obras-y-proyectos-2026", fecha="2026-11-17", fecha_txt="17 de noviembre de 2026",
-         cat="Obras", titulo="El STM avanza con obras y proyectos para sus afiliados",
-         texto="El sindicato continúa con obras y proyectos pensados para los afiliados y sus familias. Entre ellos se encuentra la construcción del nuevo salón de usos múltiples, un espacio que permitirá ampliar las actividades sociales e institucionales del STM.",
-         fuente="Panorama Digital",
-         url="https://panoramadigital.com.ar/2026/11/17/el-sindicato-de-trabajadores-municipales-avanza-con-importantes-obras-y-proyectos-para-sus-afiliados/"),
-    dict(id="consultorios-y-enfermeria-2026", fecha="2026-01-03", fecha_txt="3 de enero de 2026",
-         cat="Salud", titulo="Atención en consultorios y enfermería en el STM",
-         texto=f"El sindicato informó la atención en consultorios y el servicio de enfermería para sus afiliados. Los turnos se solicitan por teléfono al {TEL_SALUD}.",
-         fuente="La Nueva",
-         url="https://www.lanueva.com/nota/2026-1-3-5-50-58-camping-de-ate-en-pehuen-co-salud-en-el-stm-y-cesacion-tabaquica"),
-    dict(id="elecciones-2025", fecha="2025-05-15", fecha_txt="15 de mayo de 2025",
-         cat="Institucional", titulo="Marcelo Sottile fue elegido nuevamente para conducir el STM",
-         texto="En las elecciones del 15 de mayo de 2025, Marcelo Omar Sottile fue elegido nuevamente como Secretario General del sindicato, acompañado por Víctor Sarmiento como Secretario General Adjunto.",
-         fuente="Radio FM 2001",
-         url="https://www.radiofm2001.com.ar/post/marcelo-sottile-fue-elegido-nuevamente-para-conducir-el-stm"),
-    dict(id="camping-pehuen-co-2024", fecha="2024-01-23", fecha_txt="23 de enero de 2024",
-         cat="Camping", titulo="El camping del STM en Pehuen Co, elegido como opción de descanso",
-         texto="El camping que el sindicato tiene en Pehuen Co se consolidó como una de las opciones elegidas por afiliados y familias para descansar durante la temporada de verano.",
-         fuente="El Rosalenio",
-         url="https://elrosalenio.com.ar/noticias/23/01/2024/10041567/el-camping-del-stm-de-pehuen-co-elegida-como-una-opcion-de-descanso"),
-]
+# ---------------------------------------------------------------- Noticias y actividades
+# El contenido está en contenido/publicaciones/ (una carpeta por publicación).
+PUBS = publicaciones.cargar(OUT)
+
+ICONO_CATEGORIA = {"salud": "salud", "camping": "camping", "obras": "obra", "institucional": "gremial",
+                   "gremial": "gremial", "acción social": "regalo", "accion social": "regalo"}
 
 
-def news_card(n, h="h3", resumen=False, enlace_interno=False):
-    titulo = f'<a href="noticias.html#{n["id"]}">{n["titulo"]}</a>' if enlace_interno else n["titulo"]
-    cls = "card news card--link" if enlace_interno else "card news"
-    ident = "" if enlace_interno else f' id="{n["id"]}"'
-    fuente = "" if resumen else f"""
-            <p class="news__source">Fuente: <a href="{n["url"]}" target="_blank" rel="noopener">{n["fuente"]}<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>"""
-    texto = (n["texto"].split(". ")[0].rstrip(".") + ".") if resumen else n["texto"]
+def pub_media(p, clase="pub__media"):
+    """Portada de la tarjeta: primera foto o, si no hay, una ilustración de la categoría."""
+    if p.fotos:
+        f = p.fotos[0]
+        return (f'<img class="{clase}" src="{f.mini}" alt="" width="{f.w_mini}" height="{f.h_mini}" '
+                f'loading="lazy" decoding="async">')
+    ic = ICONO_CATEGORIA.get(p.categoria.lower(), "social")
+    return f'<div class="{clase} {clase}--vacia" aria-hidden="true">{icon(ic)}</div>'
+
+
+def pub_card(p, h="h3"):
+    fotos = (f'<span class="pub__fotos">{len(p.fotos)} foto{"s" if len(p.fotos) != 1 else ""}</span>'
+             if p.fotos else "")
     return f"""
-          <article class="{cls}"{ident}>
-            <div class="news__body">
-              <span class="badge">{n["cat"]}</span>
-              <{h} class="card__title">{titulo}</{h}>
-              <p class="news__meta"><time datetime="{n["fecha"]}">{n["fecha_txt"]}</time>{pend("Texto en revisión")}</p>
-              <p>{texto}</p>{fuente}
+          <li class="card pub card--link" data-tipo="{p.tipo.lower()}">
+            {pub_media(p)}
+            <div class="pub__body">
+              <p class="pub__etiquetas"><span class="badge">{p.tipo}</span> <span class="badge badge--suave">{html_esc(p.categoria)}</span>{fotos}</p>
+              <{h} class="card__title"><a href="{p.archivo}">{html_esc(p.titulo)}</a></{h}>
+              <p class="news__meta"><time datetime="{p.fecha}">{p.fecha_txt}</time>{pend("Texto en revisión") if p.en_revision else ""}</p>
+              <p>{html_esc(p.resumen)}</p>
+              <span class="card__link" aria-hidden="true">{"Leer y ver fotos" if p.fotos else "Leer más"} →</span>
             </div>
-          </article>"""
+          </li>"""
+
+
+def html_esc(t):
+    import html as _h
+    return _h.escape(t, quote=True)
 
 
 def acceso(href, ic, titulo, texto):
@@ -314,7 +317,7 @@ JSONLD = f"""
   }}
   </script>"""
 
-ultimas = "".join(news_card(n, resumen=True, enlace_interno=True) for n in NOTICIAS[:3])
+ultimas = "".join(pub_card(p) for p in PUBS[:3])
 
 index = head("index.html", "STM Punta Alta | Sindicato de Trabajadores Municipales de Coronel Rosales",
              "Sindicato de Trabajadores Municipales de Coronel Rosales. Defensa de derechos laborales, negociación colectiva, salud, camping en Pehuen Co y beneficios para afiliados.",
@@ -365,11 +368,11 @@ index = head("index.html", "STM Punta Alta | Sindicato de Trabajadores Municipal
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Novedades</p>
-          <h2 id="titulo-novedades">Últimas noticias</h2>
+          <h2 id="titulo-novedades">Noticias y actividades</h2>
         </div>
-        <div class="grid">{ultimas}
-        </div>
-        <p style="margin-top: var(--espacio-m)"><a href="noticias.html" class="btn btn--outline">Ver todas las noticias</a></p>
+        <ul class="grid grid--3 pubs">{ultimas}
+        </ul>
+        <p style="margin-top: var(--espacio-m)"><a href="noticias.html" class="btn btn--outline">Ver todas las noticias y actividades</a></p>
       </div>
     </section>
 
@@ -578,12 +581,28 @@ servicios = head("servicios.html", "Beneficios para afiliados",
 write("servicios.html", servicios)
 
 # ---------------------------------------------------------------- noticias.html
-todas = "".join(news_card(n, h="h3") for n in NOTICIAS)
-noticias = head("noticias.html", "Acción gremial y noticias",
-                "Acción gremial y noticias del STM Punta Alta: negociación colectiva, defensa de derechos, obras, salud y actividades para los trabajadores municipales.") + header("noticias.html") + page_hero(
-    "Acción gremial y noticias", "Lo que hacemos por los trabajadores municipales y las novedades del sindicato.", "Noticias") + f"""
+n_act = sum(1 for p in PUBS if p.tipo == "Actividad")
+n_not = len(PUBS) - n_act
+tarjetas = "".join(pub_card(p, h="h2") for p in PUBS)
+noticias = head("noticias.html", "Noticias y actividades",
+                "Noticias y actividades del STM Punta Alta con textos y fotos: obras, salud, camping, acción social y acción gremial para los trabajadores municipales.") + header("noticias.html") + page_hero(
+    "Noticias y actividades", "Las novedades del sindicato con sus textos y fotos, para leer sin necesidad de redes sociales.", "Noticias y actividades") + f"""
   <main id="contenido">
-    <section class="section" id="accion-gremial" aria-labelledby="titulo-gremial">
+    <section class="section" id="publicaciones" aria-label="Publicaciones">
+      <div class="container">
+        <div class="filtros" role="group" aria-label="Filtrar publicaciones" hidden>
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas <span class="filtro__n">{len(PUBS)}</span></button>
+          <button type="button" class="filtro" data-filtro="noticia" aria-pressed="false">Noticias <span class="filtro__n">{n_not}</span></button>
+          <button type="button" class="filtro" data-filtro="actividad" aria-pressed="false">Actividades <span class="filtro__n">{n_act}</span></button>
+        </div>
+        <p class="filtros__estado sr-only" role="status" aria-live="polite"></p>
+        <ul class="grid grid--3 pubs">{tarjetas}
+        </ul>
+        <p class="pubs__vacio" hidden>Todavía no hay publicaciones en esta categoría.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="accion-gremial" aria-labelledby="titulo-gremial">
       <div class="container split split--top">
         <div class="stack">
           <p class="eyebrow">Acción gremial</p>
@@ -600,33 +619,94 @@ noticias = head("noticias.html", "Acción gremial y noticias",
       </div>
     </section>
 
-    <section class="section section--alt" id="noticias" aria-labelledby="titulo-noticias">
+    <section class="section" aria-labelledby="titulo-redes">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Novedades</p>
-          <h2 id="titulo-noticias">Noticias</h2>
-          <p>Seguinos también en <a href="{FB}" target="_blank" rel="noopener">Facebook<span class="sr-only"> (se abre en una pestaña nueva)</span></a> para enterarte de todas las novedades.</p>
-        </div>
-        <div class="grid">
-          <!--
-            PARA AGREGAR UNA NOTICIA: copiá este bloque, pegalo como primero de la lista
-            y completá los datos. El id debe ser único, sin espacios ni acentos.
-
-          <article class="card news" id="titulo-corto-de-la-noticia">
-            <div class="news__body">
-              <span class="badge">Categoría</span>
-              <h3 class="card__title">Título de la noticia</h3>
-              <p class="news__meta"><time datetime="AAAA-MM-DD">DD de mes de AAAA</time></p>
-              <p>Texto de la noticia.</p>
-            </div>
-          </article>
-          -->{todas}
+        <div class="notice">
+          <h2 id="titulo-redes" style="font-size: var(--fs-h3); margin-bottom: .5rem">También en Facebook</h2>
+          <p>Todas las novedades se publican en esta página. Si usás Facebook, también podés seguir la <a href="{FB}" target="_blank" rel="noopener">página del sindicato<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
         </div>
       </div>
     </section>
   </main>
 """ + FOOTER
 write("noticias.html", noticias)
+
+
+def pagina_publicacion(p, anterior, siguiente):
+    portada = ""
+    if p.fotos:
+        f = p.fotos[0]
+        portada = f"""
+        <figure class="pub-detalle__portada">
+          <img src="{f.grande}" alt="{html_esc(f.descripcion)}" width="{f.w_grande}" height="{f.h_grande}" fetchpriority="high">
+          <figcaption>{html_esc(f.descripcion)}</figcaption>
+        </figure>"""
+    galeria = ""
+    if len(p.fotos) > 1:
+        items = "".join(f"""
+            <li><a class="galeria__item" href="{f.grande}" data-ancho="{f.w_grande}" data-alto="{f.h_grande}">
+              <img src="{f.mini}" alt="{html_esc(f.descripcion)}" width="{f.w_mini}" height="{f.h_mini}" loading="lazy" decoding="async">
+            </a></li>""" for f in p.fotos)
+        galeria = f"""
+        <section class="galeria" aria-labelledby="titulo-galeria">
+          <h2 id="titulo-galeria">Fotos <span class="galeria__n">({len(p.fotos)})</span></h2>
+          <p class="form__nota">Tocá una foto para verla más grande.</p>
+          <ul class="galeria__grid">{items}
+          </ul>
+        </section>"""
+    fuente = ""
+    if p.fuente:
+        enlace = (f'<a href="{p.fuente_url}" target="_blank" rel="noopener">{html_esc(p.fuente)}'
+                  f'<span class="sr-only"> (se abre en una pestaña nueva)</span></a>') if p.fuente_url else html_esc(p.fuente)
+        fuente = f'\n        <p class="news__source">Fuente: {enlace}</p>'
+    nav = ""
+    if anterior or siguiente:
+        a = f'<a class="pub-nav__link" href="{anterior.archivo}" rel="prev"><span>← Más reciente</span>{html_esc(anterior.titulo)}</a>' if anterior else "<span></span>"
+        b = f'<a class="pub-nav__link pub-nav__link--sig" href="{siguiente.archivo}" rel="next"><span>Anterior →</span>{html_esc(siguiente.titulo)}</a>' if siguiente else ""
+        nav = f'\n      <nav class="pub-nav container" aria-label="Otras publicaciones">{a}{b}</nav>'
+    imagen_og = f"\n  <meta property=\"og:image:alt\" content=\"{html_esc(p.fotos[0].descripcion)}\">" if p.fotos else ""
+    pagina = head(p.archivo, p.titulo, html_esc(p.resumen), extra=imagen_og).replace(
+        f'content="{DOM}/img/og-imagen.jpg"', f'content="{DOM}/{p.fotos[0].grande}"' if p.fotos else f'content="{DOM}/img/og-imagen.jpg"'
+    ) + header("noticias.html") + f"""
+  <main id="contenido">
+    <article class="pub-detalle">
+      <header class="page-hero">
+        <div class="container container--texto">
+          <nav class="breadcrumb" aria-label="Ruta de navegación">
+            <ol>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="noticias.html">Noticias y actividades</a></li>
+              <li><span aria-current="page">{html_esc(p.titulo)}</span></li>
+            </ol>
+          </nav>
+          <p class="pub__etiquetas"><span class="badge">{p.tipo}</span> <span class="badge badge--suave">{html_esc(p.categoria)}</span></p>
+          <h1>{html_esc(p.titulo)}</h1>
+          <p class="news__meta"><time datetime="{p.fecha}">{p.fecha_txt}</time>{pend("Texto en revisión") if p.en_revision else ""}</p>
+        </div>
+      </header>
+      <div class="container container--texto section pub-detalle__cuerpo">{portada}
+        <div class="prosa">
+{p.cuerpo_html}
+        </div>{fuente}{galeria}
+        <div class="pub-detalle__acciones">
+          <a href="noticias.html" class="btn btn--outline">← Volver a noticias y actividades</a>
+          <button type="button" class="btn btn--primary compartir" data-titulo="{html_esc(p.titulo)}" hidden>Compartir</button>
+          <p class="compartir__estado" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </article>{nav}
+  </main>
+""" + FOOTER
+    write(p.archivo, pagina)
+
+
+for i, p in enumerate(PUBS):
+    pagina_publicacion(p, PUBS[i - 1] if i > 0 else None, PUBS[i + 1] if i + 1 < len(PUBS) else None)
+
+# Borra páginas de publicaciones que ya no existen
+for viejo in OUT.glob("noticia-*.html"):
+    if viejo.name not in {p.archivo for p in PUBS}:
+        viejo.unlink()
 
 # ---------------------------------------------------------------- normativa.html
 def doc(titulo, desc, url=None, etiqueta="Ver documento"):
@@ -807,7 +887,7 @@ if DEMO:
     write("robots.txt", "# Prototipo de demostración: no indexar.\nUser-agent: *\nDisallow: /\n")
 else:
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {DOM}/sitemap.xml\n")
-urls = ["", "nosotros.html", "servicios.html", "noticias.html", "normativa.html", "contacto.html"]
+urls = ["", "nosotros.html", "servicios.html", "noticias.html", "normativa.html", "contacto.html"] + [p.archivo for p in PUBS]
 body = "\n".join(f"  <url><loc>{DOM}/{u}</loc><lastmod>{HOY}</lastmod></url>" for u in urls)
 write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n')
 

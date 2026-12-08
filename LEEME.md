@@ -13,8 +13,12 @@ stm-punta-alta/
 │   ├── style.css, script.js
 │   ├── robots.txt, sitemap.xml, favicon.png
 │   └── img/                    ← escudo, ícono, imagen para redes y fotos
+├── contenido/
+│   └── publicaciones/          ← NOTICIAS Y ACTIVIDADES: una carpeta por publicación (texto + fotos)
+│       └── _plantilla/         ← modelo para copiar
 ├── herramientas/
 │   ├── generar_paginas.py      ← genera los .html con encabezado y pie comunes
+│   ├── publicaciones.py        ← lee las publicaciones y optimiza sus fotos
 │   ├── generar_imagen_redes.js ← regenera img/og-imagen.jpg
 │   └── verificar.js            ← revisión automática (local o publicada)
 ├── render.yaml                 ← configuración de Render (carpeta publicada y cabeceras)
@@ -81,10 +85,37 @@ Alternativa sin Blueprint: **New + → Static Site**, elegir el repositorio, *Bu
 4. Revisá el sitio publicado: `node herramientas/verificar.js https://stm-punta-alta-demo.onrender.com`
 5. Si algo salió mal, en Render → servicio → **Events** podés volver a una publicación anterior (**Rollback**).
 
+## Cargar una noticia o actividad (con fotos)
+
+Las publicaciones se leen completas en la web, con texto y galería de fotos, sin necesidad
+de Facebook ni de ninguna cuenta. Cada una tiene su propia página (`noticia-....html`).
+
+1. Copiá la carpeta `contenido/publicaciones/_plantilla/` y renombrala con la fecha y un título corto,
+   sin acentos ni espacios: por ejemplo `2026-12-20-entrega-de-cajas-navidenas`.
+2. Poné las fotos dentro de esa carpeta (JPG, PNG o WebP, tal como salen del celular).
+3. Editá `publicacion.md`:
+   - completá `titulo`, `fecha` (AAAA-MM-DD), `tipo` (`Noticia` o `Actividad`), `categoria` y `resumen`;
+   - agregá una línea `foto: archivo.jpg | descripción` por cada foto, en el orden en que se van a ver
+     (la primera es la portada). **La descripción es obligatoria**: la leen las personas ciegas y se
+     muestra como epígrafe;
+   - escribí el texto debajo de la segunda línea `---` (párrafos separados por una línea en blanco).
+4. Regenerá y verificá: `python3 herramientas/generar_paginas.py` y `node herramientas/verificar.js`.
+5. Subí los cambios (`git add -A`, `git commit`, `git push`). Render publica solo.
+
+Qué hace el generador con las fotos: corrige la orientación de las fotos de celular, las reduce a
+dos tamaños WebP (800 px para miniaturas y 1600 px para ampliar), y **elimina los metadatos**
+(ubicación GPS, fecha y modelo de cámara). Las fotos originales quedan solo en `contenido/`.
+Si una foto no tiene descripción o un dato obligatorio falta, el generador se detiene y dice qué corregir.
+
+Para borrar una publicación, eliminá su carpeta y regenerá: se borran su página y sus fotos.
+
+**Antes de publicar fotos con personas**, confirmá que tenés su autorización, en especial si aparecen menores.
+
 ## Cómo editar
 
-- **Textos, datos de contacto, noticias, autoridades:** editá `herramientas/generar_paginas.py`
-  (los datos de contacto están al principio, en variables como `TEL_SEDE` o `EMAIL`; las noticias, en la lista `NOTICIAS`)
+- **Textos, datos de contacto, autoridades:** editá `herramientas/generar_paginas.py`
+  (los datos de contacto están al principio, en variables como `TEL_SEDE` o `EMAIL`). Las noticias y actividades
+  se cargan en `contenido/publicaciones/` (ver la sección anterior)
   y regenerá:
   ```bash
   python3 herramientas/generar_paginas.py
@@ -112,4 +143,6 @@ Alternativa sin Blueprint: **New + → Static Site**, elegir el repositorio, *Bu
   (Static Site, gratuito): <https://stm-punta-alta-demo.onrender.com>. Verificación completa en celular y
   computadora sin fallas; cabecera `X-Robots-Tag: noindex` activa y `robots.txt` bloqueando buscadores.
 - 08/12/2026 — Enlace de Facebook reemplazado por la dirección directa de la página oficial.
+- 08/12/2026 — Sección "Noticias y actividades" con página propia por publicación, galería de fotos con visor,
+  filtros y botón Compartir; las publicaciones se cargan como carpetas en `contenido/publicaciones/`.
 - 08/12/2026 — Render conectado a GitHub (acceso limitado al repositorio STM-PUNTA-ALTA): publicación automática en cada `git push` a `main`, verificada.

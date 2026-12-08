@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Acción gremial y noticias | STM Punta Alta</title>
-  <meta name="description" content="Acción gremial y noticias del STM Punta Alta: negociación colectiva, defensa de derechos, obras, salud y actividades para los trabajadores municipales.">
+  <title>Noticias y actividades | STM Punta Alta</title>
+  <meta name="description" content="Noticias y actividades del STM Punta Alta con textos y fotos: obras, salud, camping, acción social y acción gremial para los trabajadores municipales.">
   <meta name="robots" content="noindex, nofollow">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:site_name" content="STM Punta Alta">
-  <meta property="og:title" content="Acción gremial y noticias | STM Punta Alta">
-  <meta property="og:description" content="Acción gremial y noticias del STM Punta Alta: negociación colectiva, defensa de derechos, obras, salud y actividades para los trabajadores municipales.">
+  <meta property="og:title" content="Noticias y actividades | STM Punta Alta">
+  <meta property="og:description" content="Noticias y actividades del STM Punta Alta con textos y fotos: obras, salud, camping, acción social y acción gremial para los trabajadores municipales.">
   <meta property="og:url" content="https://stm-punta-alta-demo.onrender.com/noticias.html">
   <meta property="og:image" content="https://stm-punta-alta-demo.onrender.com/img/og-imagen.jpg">
   <meta property="og:image:width" content="1200">
@@ -49,7 +49,7 @@
           <li><a href="index.html">Inicio</a></li>
           <li><a href="nosotros.html">Institucional</a></li>
           <li><a href="servicios.html">Beneficios</a></li>
-          <li><a href="noticias.html" aria-current="page">Noticias</a></li>
+          <li><a href="noticias.html" aria-current="page">Noticias y actividades</a></li>
           <li><a href="normativa.html">Normativa</a></li>
           <li><a href="contacto.html" class="btn btn--primary">Afiliación y contacto</a></li>
         </ul>
@@ -62,16 +62,70 @@
         <nav class="breadcrumb" aria-label="Ruta de navegación">
           <ol>
             <li><a href="index.html">Inicio</a></li>
-            <li><span aria-current="page">Noticias</span></li>
+            <li><span aria-current="page">Noticias y actividades</span></li>
           </ol>
         </nav>
-        <h1>Acción gremial y noticias</h1>
-        <p class="lead">Lo que hacemos por los trabajadores municipales y las novedades del sindicato.</p>
+        <h1>Noticias y actividades</h1>
+        <p class="lead">Las novedades del sindicato con sus textos y fotos, para leer sin necesidad de redes sociales.</p>
       </div>
     </section>
 
   <main id="contenido">
-    <section class="section" id="accion-gremial" aria-labelledby="titulo-gremial">
+    <section class="section" id="publicaciones" aria-label="Publicaciones">
+      <div class="container">
+        <div class="filtros" role="group" aria-label="Filtrar publicaciones" hidden>
+          <button type="button" class="filtro" data-filtro="todas" aria-pressed="true">Todas <span class="filtro__n">4</span></button>
+          <button type="button" class="filtro" data-filtro="noticia" aria-pressed="false">Noticias <span class="filtro__n">4</span></button>
+          <button type="button" class="filtro" data-filtro="actividad" aria-pressed="false">Actividades <span class="filtro__n">0</span></button>
+        </div>
+        <p class="filtros__estado sr-only" role="status" aria-live="polite"></p>
+        <ul class="grid grid--3 pubs">
+          <li class="card pub card--link" data-tipo="noticia">
+            <div class="pub__media pub__media--vacia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div>
+            <div class="pub__body">
+              <p class="pub__etiquetas"><span class="badge">Noticia</span> <span class="badge badge--suave">Obras</span></p>
+              <h2 class="card__title"><a href="noticia-2026-11-17-obras-y-proyectos.html">El STM avanza con obras y proyectos para sus afiliados</a></h2>
+              <p class="news__meta"><time datetime="2026-11-17">17 de noviembre de 2026</time> <span class="pendiente">Texto en revisión</span></p>
+              <p>El sindicato continúa con obras y proyectos pensados para los afiliados y sus familias.</p>
+              <span class="card__link" aria-hidden="true">Leer más →</span>
+            </div>
+          </li>
+          <li class="card pub card--link" data-tipo="noticia">
+            <div class="pub__media pub__media--vacia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-4.35-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.65-9.5 9-9.5 9z"/><path d="M12 10v5M9.5 12.5h5"/></svg></div>
+            <div class="pub__body">
+              <p class="pub__etiquetas"><span class="badge">Noticia</span> <span class="badge badge--suave">Salud</span></p>
+              <h2 class="card__title"><a href="noticia-2026-01-03-consultorios-y-enfermeria.html">Atención en consultorios y enfermería en el STM</a></h2>
+              <p class="news__meta"><time datetime="2026-01-03">3 de enero de 2026</time> <span class="pendiente">Texto en revisión</span></p>
+              <p>El sindicato informó la atención en consultorios y el servicio de enfermería para sus afiliados.</p>
+              <span class="card__link" aria-hidden="true">Leer más →</span>
+            </div>
+          </li>
+          <li class="card pub card--link" data-tipo="noticia">
+            <div class="pub__media pub__media--vacia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9.5" r="2.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M15 14.3A5 5 0 0 1 21.5 19"/></svg></div>
+            <div class="pub__body">
+              <p class="pub__etiquetas"><span class="badge">Noticia</span> <span class="badge badge--suave">Institucional</span></p>
+              <h2 class="card__title"><a href="noticia-2025-05-15-elecciones.html">Marcelo Sottile fue elegido nuevamente para conducir el STM</a></h2>
+              <p class="news__meta"><time datetime="2025-05-15">15 de mayo de 2025</time> <span class="pendiente">Texto en revisión</span></p>
+              <p>Marcelo Omar Sottile fue elegido nuevamente como Secretario General del sindicato.</p>
+              <span class="card__link" aria-hidden="true">Leer más →</span>
+            </div>
+          </li>
+          <li class="card pub card--link" data-tipo="noticia">
+            <div class="pub__media pub__media--vacia" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 20h18"/><path d="M12 4 4 20M12 4l8 16"/><path d="M12 13l-3 7h6z"/></svg></div>
+            <div class="pub__body">
+              <p class="pub__etiquetas"><span class="badge">Noticia</span> <span class="badge badge--suave">Camping</span></p>
+              <h2 class="card__title"><a href="noticia-2024-01-23-camping-pehuen-co.html">El camping del STM en Pehuen Co, elegido como opción de descanso</a></h2>
+              <p class="news__meta"><time datetime="2024-01-23">23 de enero de 2024</time> <span class="pendiente">Texto en revisión</span></p>
+              <p>El camping del sindicato en Pehuen Co se consolidó como una de las opciones de descanso de afiliados y familias.</p>
+              <span class="card__link" aria-hidden="true">Leer más →</span>
+            </div>
+          </li>
+        </ul>
+        <p class="pubs__vacio" hidden>Todavía no hay publicaciones en esta categoría.</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="accion-gremial" aria-labelledby="titulo-gremial">
       <div class="container split split--top">
         <div class="stack">
           <p class="eyebrow">Acción gremial</p>
@@ -88,63 +142,11 @@
       </div>
     </section>
 
-    <section class="section section--alt" id="noticias" aria-labelledby="titulo-noticias">
+    <section class="section" aria-labelledby="titulo-redes">
       <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Novedades</p>
-          <h2 id="titulo-noticias">Noticias</h2>
-          <p>Seguinos también en <a href="https://www.facebook.com/people/Sindicato-de-Trabajadores-Municipales-de-Coronel-Rosales/100057497107427/" target="_blank" rel="noopener">Facebook<span class="sr-only"> (se abre en una pestaña nueva)</span></a> para enterarte de todas las novedades.</p>
-        </div>
-        <div class="grid">
-          <!--
-            PARA AGREGAR UNA NOTICIA: copiá este bloque, pegalo como primero de la lista
-            y completá los datos. El id debe ser único, sin espacios ni acentos.
-
-          <article class="card news" id="titulo-corto-de-la-noticia">
-            <div class="news__body">
-              <span class="badge">Categoría</span>
-              <h3 class="card__title">Título de la noticia</h3>
-              <p class="news__meta"><time datetime="AAAA-MM-DD">DD de mes de AAAA</time></p>
-              <p>Texto de la noticia.</p>
-            </div>
-          </article>
-          -->
-          <article class="card news" id="obras-y-proyectos-2026">
-            <div class="news__body">
-              <span class="badge">Obras</span>
-              <h3 class="card__title">El STM avanza con obras y proyectos para sus afiliados</h3>
-              <p class="news__meta"><time datetime="2026-11-17">17 de noviembre de 2026</time> <span class="pendiente">Texto en revisión</span></p>
-              <p>El sindicato continúa con obras y proyectos pensados para los afiliados y sus familias. Entre ellos se encuentra la construcción del nuevo salón de usos múltiples, un espacio que permitirá ampliar las actividades sociales e institucionales del STM.</p>
-            <p class="news__source">Fuente: <a href="https://panoramadigital.com.ar/2026/11/17/el-sindicato-de-trabajadores-municipales-avanza-con-importantes-obras-y-proyectos-para-sus-afiliados/" target="_blank" rel="noopener">Panorama Digital<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-            </div>
-          </article>
-          <article class="card news" id="consultorios-y-enfermeria-2026">
-            <div class="news__body">
-              <span class="badge">Salud</span>
-              <h3 class="card__title">Atención en consultorios y enfermería en el STM</h3>
-              <p class="news__meta"><time datetime="2026-01-03">3 de enero de 2026</time> <span class="pendiente">Texto en revisión</span></p>
-              <p>El sindicato informó la atención en consultorios y el servicio de enfermería para sus afiliados. Los turnos se solicitan por teléfono al 2932-576433.</p>
-            <p class="news__source">Fuente: <a href="https://www.lanueva.com/nota/2026-1-3-5-50-58-camping-de-ate-en-pehuen-co-salud-en-el-stm-y-cesacion-tabaquica" target="_blank" rel="noopener">La Nueva<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-            </div>
-          </article>
-          <article class="card news" id="elecciones-2025">
-            <div class="news__body">
-              <span class="badge">Institucional</span>
-              <h3 class="card__title">Marcelo Sottile fue elegido nuevamente para conducir el STM</h3>
-              <p class="news__meta"><time datetime="2025-05-15">15 de mayo de 2025</time> <span class="pendiente">Texto en revisión</span></p>
-              <p>En las elecciones del 15 de mayo de 2025, Marcelo Omar Sottile fue elegido nuevamente como Secretario General del sindicato, acompañado por Víctor Sarmiento como Secretario General Adjunto.</p>
-            <p class="news__source">Fuente: <a href="https://www.radiofm2001.com.ar/post/marcelo-sottile-fue-elegido-nuevamente-para-conducir-el-stm" target="_blank" rel="noopener">Radio FM 2001<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-            </div>
-          </article>
-          <article class="card news" id="camping-pehuen-co-2024">
-            <div class="news__body">
-              <span class="badge">Camping</span>
-              <h3 class="card__title">El camping del STM en Pehuen Co, elegido como opción de descanso</h3>
-              <p class="news__meta"><time datetime="2024-01-23">23 de enero de 2024</time> <span class="pendiente">Texto en revisión</span></p>
-              <p>El camping que el sindicato tiene en Pehuen Co se consolidó como una de las opciones elegidas por afiliados y familias para descansar durante la temporada de verano.</p>
-            <p class="news__source">Fuente: <a href="https://elrosalenio.com.ar/noticias/23/01/2024/10041567/el-camping-del-stm-de-pehuen-co-elegida-como-una-opcion-de-descanso" target="_blank" rel="noopener">El Rosalenio<span class="sr-only"> (se abre en una pestaña nueva)</span></a></p>
-            </div>
-          </article>
+        <div class="notice">
+          <h2 id="titulo-redes" style="font-size: var(--fs-h3); margin-bottom: .5rem">También en Facebook</h2>
+          <p>Todas las novedades se publican en esta página. Si usás Facebook, también podés seguir la <a href="https://www.facebook.com/people/Sindicato-de-Trabajadores-Municipales-de-Coronel-Rosales/100057497107427/" target="_blank" rel="noopener">página del sindicato<span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
         </div>
       </div>
     </section>
@@ -176,7 +178,8 @@
           <li><a href="nosotros.html">Institucional</a></li>
           <li><a href="nosotros.html#autoridades">Autoridades</a></li>
           <li><a href="servicios.html">Beneficios</a></li>
-          <li><a href="noticias.html">Acción gremial y noticias</a></li>
+          <li><a href="noticias.html">Noticias y actividades</a></li>
+          <li><a href="noticias.html#accion-gremial">Acción gremial</a></li>
           <li><a href="normativa.html">Normativa</a></li>
           <li><a href="contacto.html">Afiliación y contacto</a></li>
         </ul>

@@ -16,6 +16,8 @@
 - [x] Escudo oficial incorporado (`img/logo-stm.png`).
 - [ ] Versión del escudo en mayor resolución (SVG, o PNG de 600 px de alto o más): la recibida mide 178 × 200 px.
 - [ ] Fotos propias o autorizadas: sede, consultorios, camping y obra del SUM (ver `IMAGENES.md`).
+- [ ] Fotos para las noticias y actividades (con autorización de quienes aparecen) y nuevas publicaciones
+      (ver "Cargar una noticia o actividad" en LEEME.md).
 - [ ] Estatuto vigente (para la página Normativa).
 
 ## Técnico
