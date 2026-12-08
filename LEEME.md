@@ -44,7 +44,11 @@ cada vez que se suben cambios. Los sitios estáticos de Render son gratuitos y n
 Esta publicación crea **un único servicio nuevo** (`stm-punta-alta-demo`) y no modifica ningún otro
 servicio de la cuenta (por ejemplo, los de n8n).
 
-**Repositorio:** `https://github.com/mariagonzalez0481-art/stm-punta-alta` (rama `main`).
+**Repositorio:** `https://github.com/mariagonzalez0481-art/STM-PUNTA-ALTA` (rama `main`).
+
+**Publicación automática:** activa. Render está conectado a GitHub mediante su app, con acceso solo a este
+repositorio. Si alguna vez un cambio subido no aparece en la web, revisá en Render → servicio →
+**Settings → Build & Deploy** que el repositorio siga conectado y que *Auto-Deploy* diga *On Commit*.
 
 ### Primera publicación (una sola vez)
 
@@ -108,3 +112,4 @@ Alternativa sin Blueprint: **New + → Static Site**, elegir el repositorio, *Bu
   (Static Site, gratuito): <https://stm-punta-alta-demo.onrender.com>. Verificación completa en celular y
   computadora sin fallas; cabecera `X-Robots-Tag: noindex` activa y `robots.txt` bloqueando buscadores.
 - 08/12/2026 — Enlace de Facebook reemplazado por la dirección directa de la página oficial.
+- 08/12/2026 — Render conectado a GitHub (acceso limitado al repositorio STM-PUNTA-ALTA): publicación automática en cada `git push` a `main`, verificada.
