@@ -107,3 +107,4 @@ Alternativa sin Blueprint: **New + → Static Site**, elegir el repositorio, *Bu
 - 08/12/2026 — Publicado en Render como Blueprint `stm-punta-alta`, servicio `stm-punta-alta-demo`
   (Static Site, gratuito): <https://stm-punta-alta-demo.onrender.com>. Verificación completa en celular y
   computadora sin fallas; cabecera `X-Robots-Tag: noindex` activa y `robots.txt` bloqueando buscadores.
+- 08/12/2026 — Enlace de Facebook reemplazado por la dirección directa de la página oficial.

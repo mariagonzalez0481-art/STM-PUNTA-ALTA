@@ -37,7 +37,7 @@ TEL_SALUD = "2932-576433"
 TEL_SALUD_HREF = "tel:+542932576433"
 WA_HREF = "https://wa.me/5492932516266"
 EMAIL = "stmpuntaalta@gmail.com"
-FB = "https://www.facebook.com/share/1Fj6bUTfwc/"
+FB = "https://www.facebook.com/people/Sindicato-de-Trabajadores-Municipales-de-Coronel-Rosales/100057497107427/"
 DIR = "Juan José Paso 756/8, Punta Alta"
 HOY = "2026-12-08"
 
