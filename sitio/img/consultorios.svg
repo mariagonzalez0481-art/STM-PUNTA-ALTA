@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#eff7fc"/>
+  <rect x="0" y="0" width="800" height="600" fill="none" stroke="#75bce8" stroke-width="12" stroke-dasharray="28 18"/>
+  <g fill="none" stroke="#174c77" stroke-width="10" stroke-linejoin="round" opacity=".55">
+    <rect x="320" y="200" width="160" height="120" rx="16"/><circle cx="400" cy="260" r="34"/><path d="M350 200l18-24h64l18 24"/>
+  </g>
+  <text x="400" y="400" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#174c77">Foto pendiente: consultorios</text>
+</svg>
