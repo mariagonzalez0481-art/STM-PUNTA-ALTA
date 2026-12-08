@@ -22,7 +22,7 @@
 - [ ] Formulario de contacto: elegir servicio de envío (por ejemplo Formspree), y en `contacto.html`
       reemplazar `data-pendiente` por `action="URL-DEL-SERVICIO"`. Mientras tanto, el formulario
       indica el correo y el WhatsApp como alternativa.
-- [ ] Publicar el prototipo en Render (sitio estático gratuito) desde GitHub: ver LEEME.md.
+- [x] Prototipo publicado en Render: https://stm-punta-alta-demo.onrender.com (no indexado).
 - [ ] Más adelante: registrar el dominio `stmpuntaalta.com` y pasar a `DEMO = False` (ver LEEME.md).
 - [ ] Dar de alta el sitio y `sitemap.xml` en Google Search Console.
 - [ ] Al publicar noticias nuevas, actualizar la fecha `lastmod` de `noticias.html` en `sitemap.xml`.
